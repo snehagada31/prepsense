@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #0a0a0f;
+  color: #e2e0eb;
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+textarea { resize: none; }
+
+::selection { background: #a78bfa30; color: #e2e0eb; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 4px; }
+
+/* Noise grain overlay on hero */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+/* Ambient glow blob */
+.glow-blob {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a78bfa0d 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.content { position: relative; z-index: 1; }
+
+/* Animated score arc */
+@keyframes arcDraw {
+  from { stroke-dashoffset: 220; }
+  to   { stroke-dashoffset: var(--target-offset); }
+}
+.score-arc {
+  animation: arcDraw 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+}
+
+/* Typing cursor blink */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.cursor { display: inline-block; width: 2px; height: 1em; background: #a78bfa; margin-left: 2px; vertical-align: text-bottom; animation: blink 1s step-end infinite; }
+
+/* Character count bar */
+@keyframes barFill { from { width: 0; } }
+.char-bar { animation: barFill 0.3s ease; }
